@@ -10,7 +10,7 @@ inputs:
   cosign-release:
     description: 'cosign release version to be installed'
     required: false
-    default: 'v3.1.5'
+    default: 'v3.1.7'
   install-dir:
     description: 'Where to install the cosign binary'
     required: false
@@ -110,19 +110,19 @@ runs:
           esac
         }
 
-        ## curl -sL https://github.com/sigstore/cosign/releases/download/v3.1.5/cosign_checksums.txt |\
+        ## curl -sL https://github.com/sigstore/cosign/releases/download/v3.1.7/cosign_checksums.txt |\
         ##   gawk 'match($2,/^cosign-([[:alnum:]]+)-([[:alnum:]]+)(\.[[:alnum:]]+)?$/,a){printf "bootstrap_%s_%s_sha=\"%s\"\n",a[1],a[2],$1}' |\
         ##   LANG=C sort
-        bootstrap_version='v3.1.5'
-        bootstrap_darwin_amd64_sha="8b6133ebdaf1e5c50df1eb4602d242a0581b63bbcf5fff3883148781cba71403"
-        bootstrap_darwin_arm64_sha="35cfceffe68448019f75bcbb2c470045ee2f4264cf5ad6d564f08f327f97d13f"
-        bootstrap_linux_amd64_sha="912502def4baf810eaf36b210a4f51e1da214f9f6d664e2a9a2154cfc67ee0d6"
-        bootstrap_linux_arm64_sha="516893301e9ec0f2594edfcf8f943ec3b3ba96f3aad2b507eff2b71e644e5fca"
-        bootstrap_linux_arm_sha="08ac78271c2429db7d428153908c6d4fda2dde1b6cf800be46c635daead22a33"
-        bootstrap_linux_ppc64le_sha="1569f72f4da463dd309c75230d2f7c38e11ce860dd318fc0633b29d90106ba5e"
-        bootstrap_linux_riscv64_sha="55afccf3f7a9633aff5f9f76f0bb13e5e74dbc7e80b8d82f5c8fed7388ee352e"
-        bootstrap_linux_s390x_sha="b3a3dcb42862037a5c81f641232d5ba99e349ed83e48a5b52142792f019431ac"
-        bootstrap_windows_amd64_sha="b7716eaca8d592869feeffbcb4f826963f2feba3c5e72a03019fe024059ad1fc"
+        bootstrap_version='v3.1.7'
+        bootstrap_darwin_amd64_sha="95e7b4de8ede9874d7e3550e80ba792341490fa6ad33b8dd704dec9fa86943b6"
+        bootstrap_darwin_arm64_sha="b631fe3891235e5359c0564b789b958862b36cb16ef476954caac7e57c150522"
+        bootstrap_linux_amd64_sha="51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe"
+        bootstrap_linux_arm64_sha="c84ae4e7cf6e53144927a255cc74f160d737d916332d2e78eec681ec33b90977"
+        bootstrap_linux_arm_sha="7dd158cb3845c25ff11f5c77b5aaaba22aa8cfeba4c891df0b7480127aca96ad"
+        bootstrap_linux_ppc64le_sha="a2e73c5ff7fa55cca72d4e6711e7dab18775e76d95bc4ef542115836aa6af3f6"
+        bootstrap_linux_riscv64_sha="34dec4796120cf7518ba0bff7f3abafe9e02867028f81cdfedc62acd3a40d8c4"
+        bootstrap_linux_s390x_sha="845f4b39d4ddf1584e4a811ed59ce8cf11005c32dc0ee7f0f130d7e9f3709bb1"
+        bootstrap_windows_amd64_sha="be12bfd0f59136ea1c044edbca976a15b448a931239c58e020edc90dd6721695"
 
         cosign_executable_name=cosign
         bootstrap_executable_name=cosign-bootstrap
