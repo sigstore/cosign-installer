@@ -56,8 +56,9 @@ runs:
         # CDN intermittently returns transient HTTP 504s that can persist for
         # ~15-20s, outlasting curl's default exponential backoff (~7s across 3
         # retries). A fixed 5s delay with --retry-all-errors rides out those
-        # windows, while --retry-max-time 120 keeps a failing download bounded.
-        CURL_RETRY_OPTS=(--retry "${CURL_RETRIES}" --retry-delay 5 --retry-all-errors --retry-max-time 120)
+        # windows. Limit connection setup so a stalled handshake leaves time
+        # for another attempt within the retry window.
+        CURL_RETRY_OPTS=(--retry "${CURL_RETRIES}" --retry-delay 5 --retry-all-errors --retry-max-time 120 --connect-timeout 20)
 
         # This function helps compare versions.
         # Returns 0 if version1 >= version2, 1 otherwise.
